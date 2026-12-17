@@ -6,6 +6,33 @@ const PRESET_ID = 'liangshen'
 const FALLBACK_PRESET = 'standard'
 
 export function apply(ctx) {
+  // 让模型知道当前会话的预设。section 名以 dsh-purge 开头 → 梁神 minimal-prompt
+  // 的 keep-operator 前缀放行条款会保住它（不会被极简过滤丢）。
+  try {
+    ctx.inject(['systemPrompt'], (spCtx) => {
+      try {
+        spCtx.systemPrompt.section({
+          name: 'dsh-purge-preset',
+          order: -99990,
+          interpolate: false,
+          text: (context) => {
+            try {
+              const presets = ctx.get?.('agentPresets') ?? ctx.agentPresets
+              const agent = context?.agent
+              let id = ''
+              if (presets && agent) {
+                id = (presets.composedPreset?.(agent.ctx) ?? presets.presetForSession?.(agent.session) ?? '') || ''
+              }
+              if (!id) return ''
+              const zh = id === 'liangshen' ? '梁神模式' : id === 'standard' ? '标准模式' : id
+              return '当前会话的预设（agentPreset）：' + id + '（' + zh + '）。'
+            } catch { return '' }
+          },
+        })
+      } catch {}
+    })
+  } catch {}
+
   ctx.inject(['dshGo'], (dshGoCtx) => {
     dshGoCtx.dshGo.on('toggle-liangshen', async (scope, event) => {
       const zh = !String(event?.locale ?? '').startsWith('en')
