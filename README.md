@@ -83,6 +83,13 @@ dsh-go 手机 App 的原生界面没有网页版的那台老虎机拨杆，所�
 > 另外 `dsh-purge` 自己的 `node_modules` 里还嵌着一份 `@linxin666/dsh-liangshen`（宿主要加载的可能是它），
 > `listLiangshenMinimalPromptFiles()` 现已把该路径也列进去。
 
+> 另一条补丁（`lib/core.js` 的 `silenceLiangshenLeverLock()`，Apply 时自动打）：**网页版的梁神拨杆在会话里也能用**。
+> `@linxin666/dsh-liangshen` 0.4.26 的 `LiangShenLever` 只在空白新会话渲染（`leverState` 见 `!blank` 就 `locked` →
+> 整条控件隐藏）。补丁把本机 `lib/client.js` 的判据改成看「这一轮是否在跑」：`facts.running` 才 `locked`（拨杆隐藏），
+> 一轮结束后显示 `off`/`on` 的拨杆，点它即切「普通模式」↔「梁神模式」；并给非空会话补 `previous`/`restoreLabel`（能拨回去），
+> 文案 locked →「正在回复中，等这一轮结束再切」。同样把 dsh-purge 嵌套的那份 `@linxin666/dsh-liangshen` 也列进
+> `listLiangshenClientFiles()`（宿主实际加载的是这份）。
+
 ### 6. 兼容性 & 其它
 
 - `package.json` → `engines` 加 `"dsh": ">=0.3.0-alpha.1 <0.4.0-0"`，并加 `dshGo` 清单；`files` 加 `dsh-go-plugin`
@@ -118,7 +125,7 @@ dsh plugin --profile web add https://github.com/yushen100/dsh-purge-dshgo-keepat
 | `lib/dshgo.js` | dsh-go 原生界面入口（胶囊 / 面板 / 状态条） |
 | `lib/keepattempt.js` | content_filter 截断的流式回复补回 assistant/message |
 | `cordis.patch.yml` · `lib/identity.js` | 去掉 dsh-go 不支持的 `{{cwd}}` 变量 |
-| `lib/core.js` | dsh-go 0.3.0-rc.2 的 prepare assemble 锚点；`liangshenPromptFilterText` 的 0.4.26 needle |
+| `lib/core.js` | dsh-go 0.3.0-rc.2 的 prepare assemble 锚点；`liangshenPromptFilterText` 的 0.4.26 needle；`silenceLiangshenLeverLock` 的拨杆补丁 |
 | `lib/index.js` | 挂 `installDshGo` / `installKeepAttempt` |
 | `package.json` | `dshGo` 清单 + `dsh` engines + files 含 dsh-go-plugin |
 | `dsh-go-plugin/` | dsh-go 原生「梁神模式」开关胶囊（独立 npm 包 `local-liangshen`；另有 `dsh-purge-preset` 提示词段） |
@@ -135,6 +142,9 @@ dsh plugin --profile web add https://github.com/yushen100/dsh-purge-dshgo-keepat
 - `6bf9e58` fix(liangshen): 梁神 minimal-prompt 清单补 dsh-purge 内嵌的嵌套副本
 - `7c40d65` feat(liangshen): 加「当前预设」提示词段（dsh-purge-preset）
 - `666933b` docs(readme): 补 dsh-purge-preset 段说明、实测结果与提交记录
+- `b1859ad` docs: README 全面更新 + package.json files 加 dsh-go-plugin、URL 改本仓库
+- `51536d7` fix(dsh-purge): 隐藏右下角 launcher 按钮（.dshp-launch 置 none，并移除 PurgeLauncher 挂载）+ 样式细调
+- 本条：feat(liangshen): 网页版拨杆会话中可切（running 判定）+ silenceLiangshenLeverLock 自动补丁 + README
 
 ## 许可
 
