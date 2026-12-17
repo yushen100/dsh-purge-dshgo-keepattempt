@@ -68,6 +68,8 @@ dsh-go 手机 App 的原生界面没有网页版的那台老虎机拨杆，所�
 > （`pattern_miss`）。现已补上 0.4.26 的 needle：给过滤行追加
 > `String(section?.name || "").startsWith("dsh-purge") || ...startsWith("dshpg-")`，让 purge 注入的段能过极简过滤。
 > Apply 时会自动打到本机那份梁神的 `minimal-prompt.mjs`（梁神是 npm 依赖，不随本仓库分发）。
+> 另外 `dsh-purge` 自己的 `node_modules` 里还嵌着一份 `@linxin666/dsh-liangshen`（宿主要加载的可能是它），
+> `listLiangshenMinimalPromptFiles()` 现已把该路径也列进去。
 
 ### 6. 兼容性 & 其它
 
