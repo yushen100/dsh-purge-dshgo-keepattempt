@@ -28,7 +28,10 @@
   config:
     includeHarnessIdentity: false
     personaPrefix: ""
-    personaSuffix: Your working directory is {{cwd}}.
+    # dsh-go: dsh-agent-loop 只注册 provider/model 两个 prompt 变量，没有 {{cwd}}
+    # （@deepseek-ai/dsh-system-prompt/README.md 也写了不能依赖 {{cwd}}）。
+    # 删掉原值 "Your working directory is {{cwd}}."，dsh-go 自带 working-directory-context 提供目录上下文。
+    personaSuffix: ""
 
 - id: dsh-purge
   inject: [systemPrompt, tools]

@@ -89,7 +89,8 @@
     "@deepseek-ai/cordis": "^4.0.1"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=18",
+    "dsh": ">=0.3.0-alpha.1 <0.4.0-0"
   },
   "dshTarget": "0.3.0-rc.2",
   "contributors": [
@@ -104,5 +105,51 @@
   ],
   "dependencies": {
     "@linxin666/dsh-liangshen": "0.4.26"
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "破甲",
+      "en": "Purge"
+    },
+    "icon": "wrench",
+    "contributes": {
+      "composer.actions": [
+        {
+          "id": "purge-status",
+          "label": {
+            "zh": "破甲状态",
+            "en": "Status"
+          },
+          "icon": "wrench",
+          "effect": {
+            "type": "open",
+            "page": "panel:status"
+          }
+        }
+      ],
+      "panels": [
+        {
+          "id": "status",
+          "title": {
+            "zh": "破甲状态",
+            "en": "Purge status"
+          },
+          "icon": "wrench",
+          "placement": [
+            "session.tab",
+            "chat.panel",
+            "features"
+          ]
+        }
+      ],
+      "composer.strip": [
+        {
+          "id": "purge-alert",
+          "icon": "warning",
+          "panel": "status"
+        }
+      ]
+    }
   }
 }
