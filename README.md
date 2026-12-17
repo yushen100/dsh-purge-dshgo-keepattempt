@@ -29,6 +29,8 @@
   <a href="README.md">English</a> | <a href="README.zh-CN.md">中文</a>
 </p>
 
+> **This repository is the dsh-go adaptation of dsh-purge (branch of `yushen100/dsh-purge-dsh03` 1.1.73).** It adds a dsh-go phone-app native surface (composer strip + status panel), fixes the dsh-go `{{cwd}}` prompt-variable crash, adds the dsh-go 0.3.0-rc.2 prepare-assemble anchor, and keeps content_filter-truncated replies (`keepattempt`). See **[README.dshgo.md](README.dshgo.md)** for the full change list and install steps for dsh-go.
+>
 > **Updates paused.** The author has no steady income for now because of work. Maintenance is on hold: no new releases, issues / PRs are not taken, and new dsh versions are not guaranteed. The repo stays usable; see Sponsor below. When maintenance resumes, this README will say so.
 >
 > **This community mirror branch is adapted to dsh 0.3.0-rc.2 (1.1.73).** Install from this repository's source tarball (see [Install](#install)); do not use the stale npm `dsh-purge` placeholder package.
