@@ -30,6 +30,7 @@
     "cordis.patch.yml",
     "screenshots.json",
     "README.md",
+    "README.upstream.md",
     "README.zh-CN.md",
     "LICENSE"
   ],

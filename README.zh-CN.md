@@ -26,10 +26,10 @@
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> | <a href="README.zh-CN.md">中文</a>
+  <a href="README.upstream.md">English</a> | <a href="README.zh-CN.md">中文</a>
 </p>
 
-> **本仓库是 dsh-purge 的 dsh-go 适配分支（基于 `yushen100/dsh-purge-dsh03` 1.1.73）。** 增加了 dsh-go 手机 App 的原生界面（输入框胶囊 + 状态面板）、修掉 dsh-go 不支持 `{{cwd}}` 导致的 assemble 崩溃、补了 dsh-go 0.3.0-rc.2 的 prepare-assemble 锚点，并保留 content_filter 截断的流式回复（keepattempt）。完整改动和 dsh-go 安装步骤见 **[README.dshgo.md](README.dshgo.md)**。
+> **本仓库是 dsh-purge 的 dsh-go 适配分支（基于 `yushen100/dsh-purge-dsh03` 1.1.73）。** **首页的 [README.md](README.md) 是 dsh-go 适配版的说明，先看它。** 本文件是上游原版 README（中文）的存档。
 >
 > **暂停更新。** 作者因工作安排，近期没有稳定收入，项目维护暂时搁置：不再发版、暂不收 issue / PR，也不保证跟进新版 dsh。仓库仍可自用；赞助见下方。恢复维护时会在本 README 说明。
 >
