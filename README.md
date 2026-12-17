@@ -58,10 +58,11 @@ dsh-go 手机 App 的原生界面没有网页版的那台老虎机拨杆，所�
   插件会 toast「会话已开始，不能切预设」
 - 安装：`dsh plugin --profile web add ./dsh-go-plugin`（装的是指向该目录的链接，别删目录）
 
-> 附带的一条补丁：`@linxin666/dsh-liangshen` 的 `minimal-prompt.mjs` 里 `keepSections` 过滤在 0.4.26 换了行文，
-> dsh-purge 的 `keepLiangshenOperatorPrompt()` 的 needle 对不上（`pattern_miss`）。这里给过滤行补上
-> `String(section?.name).startsWith("dsh-purge") || ...startsWith("dshpg-")`，让 purge 注入的段能过极简过滤。
-> 该处改动只在**本机安装的那份梁神**里，不在本仓库（梁神包是 npm 依赖）。
+> 附带的一条补丁（`lib/core.js` 的 `liangshenPromptFilterText()`）：`@linxin666/dsh-liangshen` 0.4.26 的
+> `minimal-prompt.mjs` 过滤行多了 `isMcpOnDemandToolsSection(...)` 判据，原来那条 needle 对不上
+> （`pattern_miss`）。现已补上 0.4.26 的 needle：给过滤行追加
+> `String(section?.name || "").startsWith("dsh-purge") || ...startsWith("dshpg-")`，让 purge 注入的段能过极简过滤。
+> Apply 时会自动打到本机那份梁神的 `minimal-prompt.mjs`（梁神是 npm 依赖，不随本仓库分发）。
 
 ### 6. 兼容性 & 其它
 
