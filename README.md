@@ -54,9 +54,14 @@ dsh-go 手机 App 的原生界面没有网页版的那台老虎机拨杆，所�
 
 - 输入框上方多一个「梁神模式」胶囊；点一下在当前会话的 `standard` ↔ `liangshen` 预设之间切换
   （`agentPresets.select`，与网页版拨杆同一个入口）
-- 只对**空会话**可切：`agentPresetSelectable` 为 `started` 后 `select` 会报 `agent-preset/locked`，
-  插件会 toast「会话已开始，不能切预设」
+- **一轮对话结束后也能切**（不限于空会话）：为此改了一处 host 源码
+  `@deepseek-ai/dsh-agent-preset-registry/lib/index.js` 的 `select()` 锁检查，把
+  `stateOf(session) === "started"` 的永久锁去掉，只在**回合进行中**（`openTurnStartSeq !== null`）才拒；
+  回合中点了会 toast「正在回复中，等下再切」
 - 安装：`dsh plugin --profile web add ./dsh-go-plugin`（装的是指向该目录的链接，别删目录）
+
+> ⚠️ host 补丁在 `node_modules` 里（不在本仓库）：dsh 升级 / 重装会覆盖，需重打；备份是
+> `lib/index.js.local-liangshen.bak`。
 
 > 附带的一条补丁（`lib/core.js` 的 `liangshenPromptFilterText()`）：`@linxin666/dsh-liangshen` 0.4.26 的
 > `minimal-prompt.mjs` 过滤行多了 `isMcpOnDemandToolsSection(...)` 判据，原来那条 needle 对不上

@@ -1,5 +1,5 @@
 // local-liangshen — dsh-go 原生「梁神模式」开关胶囊。
-// 点一下：当前会话在 standard ↔ liangshen 预设之间切换（仅空会话可切）。
+// 点一下：当前会话在 standard ↔ liangshen 预设之间切换（回合结束后可切；回合进行中不行）。
 export const name = 'local-liangshen'
 
 const PRESET_ID = 'liangshen'
@@ -33,7 +33,7 @@ export function apply(ctx) {
       } catch (e) {
         const code = String(e?.code ?? e?.name ?? '')
         if (code.includes('locked') || String(e?.message ?? '').includes('locked')) {
-          return fail(zh ? '会话已开始，不能切预设' : 'Session already started')
+          return fail(zh ? '正在回复中，等下再切' : 'Mid-turn, try again later')
         }
         return fail(zh ? '切换失败' : 'Switch failed')
       }
