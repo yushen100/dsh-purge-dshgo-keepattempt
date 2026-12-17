@@ -1,0 +1,43 @@
+// local-liangshen — dsh-go 原生「梁神模式」开关胶囊。
+// 点一下：当前会话在 standard ↔ liangshen 预设之间切换（仅空会话可切）。
+export const name = 'local-liangshen'
+
+const PRESET_ID = 'liangshen'
+const FALLBACK_PRESET = 'standard'
+
+export function apply(ctx) {
+  ctx.inject(['dshGo'], (dshGoCtx) => {
+    dshGoCtx.dshGo.on('toggle-liangshen', async (scope, event) => {
+      const zh = !String(event?.locale ?? '').startsWith('en')
+      const fail = (text) => ({ toast: text.slice(0, 40) })
+      const agentId = scope?.sessionId
+      if (!agentId) return fail(zh ? '当前没有会话' : 'No session')
+
+      const agents = dshGoCtx.get?.('agents') ?? dshGoCtx.agents
+      const presets = dshGoCtx.get?.('agentPresets') ?? dshGoCtx.agentPresets
+      if (!agents || !presets) return fail(zh ? '拿不到预设服务' : 'Preset service unavailable')
+
+      const agent = agents.get(agentId)
+      if (!agent) return fail(zh ? '此会话不在运行' : 'Session is not live')
+
+      let current = ''
+      try { current = presets.composedPreset?.(agent.ctx) ?? '' } catch {}
+      if (!current) {
+        try { current = presets.presetForSession?.(agent.session) ?? '' } catch {}
+      }
+      if (!current) current = FALLBACK_PRESET
+      const next = current === PRESET_ID ? FALLBACK_PRESET : PRESET_ID
+
+      try {
+        await presets.select(agent, next)
+      } catch (e) {
+        const code = String(e?.code ?? e?.name ?? '')
+        if (code.includes('locked') || String(e?.message ?? '').includes('locked')) {
+          return fail(zh ? '会话已开始，不能切预设' : 'Session already started')
+        }
+        return fail(zh ? '切换失败' : 'Switch failed')
+      }
+      return { toast: next === PRESET_ID ? (zh ? '已切到梁神模式' : 'LiangShen on') : (zh ? '已切回标准模式' : 'Back to standard') }
+    })
+  })
+}

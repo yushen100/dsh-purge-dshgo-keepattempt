@@ -47,7 +47,23 @@ system prompt 组装失败，最终爆 `assembly.systemUpdates is not a function
 - 文字留在对话表面里，模型下一轮也看得到
 - 去重：按 `session → turn` 记录；同一 turn 已有 `assistant/message` 就不再打
 
-### 5. 兼容性 & 其它
+### 5. dsh-go 原生「梁神模式」开关胶囊（新增 `dsh-go-plugin/`）
+
+dsh-go 手机 App 的原生界面没有网页版的那台老虎机拨杆，所以另做了一个**本地 dsh-go 插件**
+`dsh-go-plugin/`（包名 `local-liangshen`，独立的小 npm 包，不是 dsh-purge 本体的行）：
+
+- 输入框上方多一个「梁神模式」胶囊；点一下在当前会话的 `standard` ↔ `liangshen` 预设之间切换
+  （`agentPresets.select`，与网页版拨杆同一个入口）
+- 只对**空会话**可切：`agentPresetSelectable` 为 `started` 后 `select` 会报 `agent-preset/locked`，
+  插件会 toast「会话已开始，不能切预设」
+- 安装：`dsh plugin --profile web add ./dsh-go-plugin`（装的是指向该目录的链接，别删目录）
+
+> 附带的一条补丁：`@linxin666/dsh-liangshen` 的 `minimal-prompt.mjs` 里 `keepSections` 过滤在 0.4.26 换了行文，
+> dsh-purge 的 `keepLiangshenOperatorPrompt()` 的 needle 对不上（`pattern_miss`）。这里给过滤行补上
+> `String(section?.name).startsWith("dsh-purge") || ...startsWith("dshpg-")`，让 purge 注入的段能过极简过滤。
+> 该处改动只在**本机安装的那份梁神**里，不在本仓库（梁神包是 npm 依赖）。
+
+### 6. 兼容性 & 其它
 
 - `package.json` → `engines` 加 `"dsh": ">=0.3.0-alpha.1 <0.4.0-0"`，并加 `dshGo` 清单
 - `lib/index.js` → 挂 `installDshGo` / `installKeepAttempt`；对没有 `systemPrompt` 服务的测试宿主做保护
@@ -74,6 +90,7 @@ dsh plugin --profile web add https://github.com/yushen100/dsh-purge-dshgo-keepat
 | `lib/core.js` | dsh-go 0.3.0-rc.2 的 prepare assemble 锚点 |
 | `lib/index.js` | 挂 `installDshGo` / `installKeepAttempt` |
 | `package.json` | `dshGo` 清单 + `dsh` engines |
+| `dsh-go-plugin/` | dsh-go 原生「梁神模式」开关胶囊（独立 npm 包 `local-liangshen`） |
 
 ## 提交记录
 
