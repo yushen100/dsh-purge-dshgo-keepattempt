@@ -29,6 +29,7 @@
     "client.js",
     "cordis.patch.yml",
     "screenshots.json",
+    "dsh-go-plugin",
     "README.md",
     "README.upstream.md",
     "README.zh-CN.md",
@@ -56,11 +57,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/yushen100/dsh-purge-dsh03.git"
+    "url": "git+https://github.com/yushen100/dsh-purge-dshgo-keepattempt.git"
   },
-  "homepage": "https://github.com/yushen100/dsh-purge-dsh03#readme",
+  "homepage": "https://github.com/yushen100/dsh-purge-dshgo-keepattempt#readme",
   "bugs": {
-    "url": "https://github.com/yushen100/dsh-purge-dsh03/issues"
+    "url": "https://github.com/yushen100/dsh-purge-dshgo-keepattempt/issues"
   },
   "dsh": {
     "bundle": {
@@ -78,9 +79,9 @@
     },
     "install": {
       "preferred": "tarball",
-      "tarball": "https://github.com/yushen100/dsh-purge-dsh03/archive/refs/heads/main.tar.gz",
-      "zip": "https://github.com/yushen100/dsh-purge-dsh03/archive/refs/heads/main.zip",
-      "git": "https://github.com/yushen100/dsh-purge-dsh03.git"
+      "tarball": "https://github.com/yushen100/dsh-purge-dshgo-keepattempt/archive/refs/heads/master.tar.gz",
+      "zip": "https://github.com/yushen100/dsh-purge-dshgo-keepattempt/archive/refs/heads/master.zip",
+      "git": "https://github.com/yushen100/dsh-purge-dshgo-keepattempt.git"
     }
   },
   "publishConfig": {

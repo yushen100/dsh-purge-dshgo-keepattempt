@@ -11,6 +11,15 @@
 
 ---
 
+## 目录
+
+- [我改了什么](#我改了什么) — 6 节：cwd 修复 / prepare 锚点 / dsh-go 原生界面 / keepattempt / 梁神开关胶囊 / 兼容性
+- [安装（dsh-go 本机）](#安装dsh-go-本机)
+- [实测（0.3.0-rc.2 + dsh-go 2.0.0）](#实测0300-rc2--dsh-go-200)
+- [文件](#文件)
+- [提交记录](#提交记录)
+- [许可](#许可)
+
 ## 我改了什么
 
 ### 1. `{{cwd}}` 变量修复
@@ -76,7 +85,7 @@ dsh-go 手机 App 的原生界面没有网页版的那台老虎机拨杆，所�
 
 ### 6. 兼容性 & 其它
 
-- `package.json` → `engines` 加 `"dsh": ">=0.3.0-alpha.1 <0.4.0-0"`，并加 `dshGo` 清单
+- `package.json` → `engines` 加 `"dsh": ">=0.3.0-alpha.1 <0.4.0-0"`，并加 `dshGo` 清单；`files` 加 `dsh-go-plugin`
 - `lib/index.js` → 挂 `installDshGo` / `installKeepAttempt`；对没有 `systemPrompt` 服务的测试宿主做保护
 - `.github/workflows/release.yml` 已移除（原上游 release 工作流只对 `YuJunZhiXue/dsh-purge` 生效，
   且当前令牌没有 `workflow` scope）
@@ -109,10 +118,10 @@ dsh plugin --profile web add https://github.com/yushen100/dsh-purge-dshgo-keepat
 | `lib/dshgo.js` | dsh-go 原生界面入口（胶囊 / 面板 / 状态条） |
 | `lib/keepattempt.js` | content_filter 截断的流式回复补回 assistant/message |
 | `cordis.patch.yml` · `lib/identity.js` | 去掉 dsh-go 不支持的 `{{cwd}}` 变量 |
-| `lib/core.js` | dsh-go 0.3.0-rc.2 的 prepare assemble 锚点 |
+| `lib/core.js` | dsh-go 0.3.0-rc.2 的 prepare assemble 锚点；`liangshenPromptFilterText` 的 0.4.26 needle |
 | `lib/index.js` | 挂 `installDshGo` / `installKeepAttempt` |
-| `package.json` | `dshGo` 清单 + `dsh` engines |
-| `dsh-go-plugin/` | dsh-go 原生「梁神模式」开关胶囊（独立 npm 包 `local-liangshen`） |
+| `package.json` | `dshGo` 清单 + `dsh` engines + files 含 dsh-go-plugin |
+| `dsh-go-plugin/` | dsh-go 原生「梁神模式」开关胶囊（独立 npm 包 `local-liangshen`；另有 `dsh-purge-preset` 提示词段） |
 
 ## 提交记录
 
@@ -125,6 +134,7 @@ dsh plugin --profile web add https://github.com/yushen100/dsh-purge-dshgo-keepat
 - `79a6488` feat(liangshen): 预设切换改为回合结束后可切（放开 registry.select 的 started 锁）
 - `6bf9e58` fix(liangshen): 梁神 minimal-prompt 清单补 dsh-purge 内嵌的嵌套副本
 - `7c40d65` feat(liangshen): 加「当前预设」提示词段（dsh-purge-preset）
+- `666933b` docs(readme): 补 dsh-purge-preset 段说明、实测结果与提交记录
 
 ## 许可
 
