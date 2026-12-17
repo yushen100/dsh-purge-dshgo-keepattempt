@@ -58,6 +58,9 @@ dsh-go 手机 App 的原生界面没有网页版的那台老虎机拨杆，所�
   `@deepseek-ai/dsh-agent-preset-registry/lib/index.js` 的 `select()` 锁检查，把
   `stateOf(session) === "started"` 的永久锁去掉，只在**回合进行中**（`openTurnStartSeq !== null`）才拒；
   回合中点了会 toast「正在回复中，等下再切」
+- 另加一个 `systemPrompt` 段 `dsh-purge-preset`（order -99990）：「当前会话的预设（agentPreset）：liangshen（梁神模式）。」——
+  让模型知道自己在哪个预设下（`agentPresets.composedPreset` / `presetForSession` 读当前 id）。段名前缀 `dsh-purge`
+  所以能过梁神的极简过滤，标准模式也有。
 - 安装：`dsh plugin --profile web add ./dsh-go-plugin`（装的是指向该目录的链接，别删目录）
 
 > ⚠️ host 补丁在 `node_modules` 里（不在本仓库）：dsh 升级 / 重装会覆盖，需重打；备份是
@@ -88,6 +91,17 @@ dsh plugin --profile web add https://github.com/yushen100/dsh-purge-dshgo-keepat
 
 装完在 dsh-go 里：输入框上方「破甲状态」胶囊 → 面板 → 「应用补丁」→ 重启引擎。
 
+装 dsh-go-plugin 的梁神胶囊：`dsh plugin --profile web add ./dsh-go-plugin` → 重启引擎 →
+新会话输入框上方出现「梁神模式」胶囊（空会话 / 回合结束后可点）。
+
+## 实测（0.3.0-rc.2 + dsh-go 2.0.0）
+
+- standard：76 工具（bash/read/write/glob/grep/mcp__phone__* …），system prompt 26 段含 `dsh-purge`、`dshpg-capabilities`
+- liangshen（切到后）：工具只有 `run_code`；`systemSections` 28 段，`dsh-purge`（21523 字）+ `dshpg-capabilities`
+  + `deployment:persona-prefix`（28107 字，梁神工作纪律）+ `dsh-purge-preset` 都在
+- ⚠️ 看 `system/message` 事件时注意：`systemUpdates()` 只发**变化了**的段（增量），不是全量；
+  完整 system prompt 要看 `session_projcache` 的 `systemSections` 投影
+
 ## 文件
 
 | 文件 | 说明 |
@@ -106,6 +120,11 @@ dsh plugin --profile web add https://github.com/yushen100/dsh-purge-dshgo-keepat
 - `1e8f511` feat(dsh-go): dsh-go 适配 + content_filter 截断回复保留（keepattempt）
 - `5776485` chore: 清掉 keepattempt 诊断日志（console.warn / __klog）
 - `0c18987` docs: 加 dsh-go 适配版 README.dshgo.md 与顶部提示
+- `8beb165` feat(dsh-go): 新增 dsh-go 原生「梁神模式」开关胶囊插件 dsh-go-plugin/
+- `9fbb9a0` fix(liangshen): liangshenPromptFilterText 补 0.4.26 过滤行 needle
+- `79a6488` feat(liangshen): 预设切换改为回合结束后可切（放开 registry.select 的 started 锁）
+- `6bf9e58` fix(liangshen): 梁神 minimal-prompt 清单补 dsh-purge 内嵌的嵌套副本
+- `7c40d65` feat(liangshen): 加「当前预设」提示词段（dsh-purge-preset）
 
 ## 许可
 
