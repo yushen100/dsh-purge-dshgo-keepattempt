@@ -42,7 +42,7 @@
       inject: [systemPrompt, tools]
       config:
         enabled: true
-        autoApplyOnStart: false
+        autoApplyOnStart: true # [dsh-purge] 重装后自愈：boot 即重打所有补丁（含 #89 registry 解锁）
         autoUpdateOnStart: false
         autoRevertOnMissing: false
         injectOnce: false

@@ -72,8 +72,14 @@ dsh-go 手机 App 的原生界面没有网页版的那台老虎机拨杆，所�
   所以能过梁神的极简过滤，标准模式也有。
 - 安装：`dsh plugin --profile web add ./dsh-go-plugin`（装的是指向该目录的链接，别删目录）
 
-> ⚠️ host 补丁在 `node_modules` 里（不在本仓库）：dsh 升级 / 重装会覆盖，需重打；备份是
-> `lib/index.js.local-liangshen.bak`。
+> ✅ 这条 host 补丁现在是 dsh-purge 的补丁表里的 **#89 `LIANGSHEN_PRESET_UNLOCK`**（`lib/core.js` 的
+> `NEW_TOOL_PATCHES`），不再靠手动改文件：
+> - 改三个文件：`@deepseek-ai/dsh-agent-preset-registry/lib/index.js`（运行时）、`lib/types/index.js`、`src/index.ts`；
+>   `targetFiles()` 新增 `agent-preset-registry` / `-types` / `-src` 三个 file key，进 backup / revert 体系
+> - 判据：把 `select()` 里 `|| selectableProjectionHandle.stateOf(session) === "started"` 去掉，
+>   只剩 `openTurnStartSeq !== null`（回合进行中才拒）；marker `[dsh-purge-89]`
+> - **重装 / 升级后自动重打**：`cordis.patch.yml` 里 `autoApplyOnStart: true` → 启动 settle 发现补丁不齐就
+>   `reapplyInstalled` 把 ALL_PATCHES（含 #89）全打回来，不用再手动点「应用」
 
 > 附带的一条补丁（`lib/core.js` 的 `liangshenPromptFilterText()`）：`@linxin666/dsh-liangshen` 0.4.26 的
 > `minimal-prompt.mjs` 过滤行多了 `isMcpOnDemandToolsSection(...)` 判据，原来那条 needle 对不上
@@ -106,6 +112,7 @@ dsh plugin --profile web add https://github.com/yushen100/dsh-purge-dshgo-keepat
 或本地克隆后 `dsh plugin --profile web add .`
 
 装完在 dsh-go 里：输入框上方「破甲状态」胶囊 → 面板 → 「应用补丁」→ 重启引擎。
+（`cordis.patch.yml` 的 `autoApplyOnStart: true`：启动 settle 会自动重打缺失的补丁；手动「应用补丁」仍可用。）
 
 装 dsh-go-plugin 的梁神胶囊：`dsh plugin --profile web add ./dsh-go-plugin` → 重启引擎 →
 新会话输入框上方出现「梁神模式」胶囊（空会话 / 回合结束后可点）。
@@ -125,7 +132,7 @@ dsh plugin --profile web add https://github.com/yushen100/dsh-purge-dshgo-keepat
 | `lib/dshgo.js` | dsh-go 原生界面入口（胶囊 / 面板 / 状态条） |
 | `lib/keepattempt.js` | content_filter 截断的流式回复补回 assistant/message |
 | `cordis.patch.yml` · `lib/identity.js` | 去掉 dsh-go 不支持的 `{{cwd}}` 变量 |
-| `lib/core.js` | dsh-go 0.3.0-rc.2 的 prepare assemble 锚点；`liangshenPromptFilterText` 的 0.4.26 needle；`silenceLiangshenLeverLock` 的拨杆补丁 |
+| `lib/core.js` | dsh-go 0.3.0-rc.2 的 prepare assemble 锚点；`liangshenPromptFilterText` 的 0.4.26 needle；`silenceLiangshenLeverLock` 的拨杆补丁；**#89 `LIANGSHEN_PRESET_UNLOCK`**（放开 registry.select 的 started 锁）|
 | `lib/index.js` | 挂 `installDshGo` / `installKeepAttempt` |
 | `package.json` | `dshGo` 清单 + `dsh` engines + files 含 dsh-go-plugin |
 | `dsh-go-plugin/` | dsh-go 原生「梁神模式」开关胶囊（独立 npm 包 `local-liangshen`；另有 `dsh-purge-preset` 提示词段） |
@@ -145,6 +152,7 @@ dsh plugin --profile web add https://github.com/yushen100/dsh-purge-dshgo-keepat
 - `b1859ad` docs: README 全面更新 + package.json files 加 dsh-go-plugin、URL 改本仓库
 - `51536d7` fix(dsh-purge): 隐藏右下角 launcher 按钮（.dshp-launch 置 none，并移除 PurgeLauncher 挂载）+ 样式细调
 - 本条：feat(liangshen): 网页版拨杆会话中可切（running 判定）+ silenceLiangshenLeverLock 自动补丁 + README
+- 本条：feat(liangshen): #89 LIANGSHEN_PRESET_UNLOCK — 把 registry.select 的 started 锁放宽做进补丁表（不再手改 node_modules）+ autoApplyOnStart=true 重装自愈 + README
 
 ## 许可
 
